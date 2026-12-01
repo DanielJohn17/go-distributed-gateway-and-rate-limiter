@@ -7,6 +7,9 @@ import (
 	"github.com/DanielJohn17/go-distributed-gateway-and-rate-limiter/internal/config"
 )
 
+// DefaultBufferPool  is a globally accessible 32KB buffer pool.
+var DefaultBufferPool = NewBufferPool(config.DefaultBufferSize)
+
 type BufferPool struct {
 	size int
 	pool sync.Pool
