@@ -27,3 +27,12 @@ fmt: ## Format Go source files
 
 vet: ## Run go vet static analysis
 	go vet $(PKGS)
+
+up: ## Docker compose build and up
+	docker compose -f deployments/docker-compose.yml up -d --build
+
+down:
+	docker compose -f deployments/docker-compose.yml down
+
+restart:
+	docker compose -f deployments/docker-compose.yml restart mock-upstream-1
