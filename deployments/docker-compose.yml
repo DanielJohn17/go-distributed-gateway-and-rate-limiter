@@ -1,0 +1,14 @@
+services:
+  mock-upstream-1:
+    image: mccutchen/go-httpbin:latest
+    container_name: mock-upstream-1
+    ports:
+      - "8081:8080"
+    environment:
+      - MAX_BODY_SIZE=110000000 #110MB
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    driver: bridge
