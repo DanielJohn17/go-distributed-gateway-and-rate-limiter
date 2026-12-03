@@ -25,8 +25,14 @@ const (
 	TLSHandshakeTimeout = 5 * time.Second
 	// ExpectContinueTimeout is the maximum time to wait for a server's first response headers after sending Expect: 100-continue.
 	ExpectContinueTimeout = 1 * time.Second
+
+	// HealthCheckClientTimeout is the maximum time to wait for a single upstream health probe response.
+	HealthCheckClientTimeout = 2 * time.Second
+	// HealthCheckInterval is the default interval between periodic upstream health checks.
+	HealthCheckInterval = 5 * time.Second
 )
 
+// HopByHopHeaders lists HTTP/1.1 hop-by-hop headers (RFC 7230 Section 6.1) that must not be forwarded by proxies.
 var HopByHopHeaders = map[string]bool{
 	"connection":          true,
 	"keep-alive":          true,
@@ -35,5 +41,5 @@ var HopByHopHeaders = map[string]bool{
 	"te":                  true,
 	"trailers":            true,
 	"transfer-encoding":   true,
-	"upgreade":            true,
+	"upgrade":             true,
 }
